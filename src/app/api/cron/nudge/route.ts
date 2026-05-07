@@ -12,7 +12,7 @@ const BRO_SPLIT = ['Chest', 'Back', 'Shoulders', 'Arms', 'Legs'];
 
 export async function GET(request: Request) {
   try {
-    // Basic authorization for cron (verify Vercel cron header)
+    // Basic authorization for cron (using standard Bearer token)
     const authHeader = request.headers.get('authorization');
     if (process.env.CRON_SECRET && authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
       return new Response('Unauthorized', { status: 401 });
